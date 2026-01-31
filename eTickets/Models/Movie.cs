@@ -6,6 +6,8 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+
 
 namespace eTickets.Models
 {
@@ -21,6 +23,12 @@ namespace eTickets.Models
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public MovieCategory MovieCategory { get; set; }
+
+        // Image upload (NON stockée en base)
+            [NotMapped]
+            [Display(Name = "Movie Image")]
+            public IFormFile ImageFile { get; set; }
+
 
         //Relationships
         public List<Actor_Movie> Actors_Movies { get; set; }

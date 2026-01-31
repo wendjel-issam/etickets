@@ -1,11 +1,10 @@
-﻿using eTickets.Data;
-using eTickets.Data.Base;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using eTickets.Data;
+
 
 namespace eTickets.Models
 {
@@ -25,9 +24,13 @@ namespace eTickets.Models
         [Required(ErrorMessage = "Price is required")]
         public double Price { get; set; }
 
-        [Display(Name = "Movie poster URL")]
-        [Required(ErrorMessage = "Movie poster URL is required")]
+        // 🔗 Chemin image (rempli automatiquement)
         public string ImageURL { get; set; }
+
+        // 📁 Upload image depuis l’admin
+        [NotMapped]
+        [Display(Name = "Movie poster")]
+        public IFormFile ImageFile { get; set; }
 
         [Display(Name = "Movie start date")]
         [Required(ErrorMessage = "Start date is required")]
